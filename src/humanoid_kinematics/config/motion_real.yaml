@@ -1,0 +1,28 @@
+# Values for the real robot; everything else comes from motion.yaml.
+motion_server:
+  ros__parameters:
+    # Measured on the robot on 2026-12-24: the legs are 60 mm apart, not 76 as in the 3D model.
+    hip_y: 0.030             # half of that [m]
+    sole_half: 0.030         # ankle to the inner edge of the foot [m]
+    # So the feet touch when side by side. They slide apart before any step, by at least this
+    # hip angle, and together at the end. swing_roll tilts the lifted foot out of the way.
+    # Walk and turn by sliding the feet, with this small ankle lean [deg]. The bigger leans
+    # further down are now only for the kick.
+    glide: 3.0
+    turn_gain: 0.58          # body degrees turned per hip degree when sliding (simulated)
+    apart: 6.0
+    swing_roll: 12.0
+    lean: 10.0               # steadiest in the balance simulation with these sizes
+    push_lean: 6.5
+    # The walk: one leg at a time (hip angle of a step) [deg]. Turns still slide.
+    one_leg: 16.0
+    one_leg_lean: 5.0        # to the right, while the left leg moves
+    # To the left it needs much more: with 5 to 14 every step of the right leg turned the robot
+    # right. 20 was the best on the real robot.
+    one_leg_lean_left: 20.0
+    one_leg_lift: 6.0
+    # Playing (s) walks and turns with the leg swings of the TREKA V5 sketch, measured on the
+    # real robot: a left swing turned it 6 to 23 deg left, a right swing 20 to 27 deg right.
+    v5_step: 0.018
+    v5_left: 12.0
+    v5_right: 22.0

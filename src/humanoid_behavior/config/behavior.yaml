@@ -1,0 +1,6 @@
+# How the robot plays.
+behavior:
+  ros__parameters:
+    foot: "left"        # "left", "right" or "both"
+    use_goal: false     # false: walk to the ball and kick it, in any direction
+                        # true: aim at the goal (also set use_goal in the vision file)

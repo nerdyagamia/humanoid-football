@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- One servo joint: position command, position + velocity state -->
+  <xacro:macro name="humanoid_servo_joint" params="name">
+    <joint name="${name}">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- hardware: mock (laptop only) | gazebo (Gazebo Harmonic). real is added after assembly. -->
+  <xacro:macro name="humanoid_ros2_control" params="hardware">
+    <ros2_control name="HumanoidSystem" type="system">
+      <hardware>
+        <xacro:if value="${hardware == 'mock'}">
+          <plugin>mock_components/GenericSystem</plugin>
+        </xacro:if>
+        <xacro:if value="${hardware == 'gazebo'}">
+          <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+        </xacro:if>
+      </hardware>
+      <xacro:humanoid_servo_joint name="left_hip_joint"/>
+      <xacro:humanoid_servo_joint name="left_knee_joint"/>
+      <xacro:humanoid_servo_joint name="left_ankle_joint"/>
+      <xacro:humanoid_servo_joint name="right_hip_joint"/>
+      <xacro:humanoid_servo_joint name="right_knee_joint"/>
+      <xacro:humanoid_servo_joint name="right_ankle_joint"/>
+      <xacro:humanoid_servo_joint name="left_shoulder_joint"/>
+      <xacro:humanoid_servo_joint name="right_shoulder_joint"/>
+    </ros2_control>
+  </xacro:macro>
+
+</robot>

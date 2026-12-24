@@ -1,0 +1,9 @@
+# Colours measured in Gazebo's own picture: ball H 18-20, goals H 27-29.
+# Limits are [low H, S, V, high H, S, V]; OpenCV's H goes from 0 to 179.
+perception:
+  ros__parameters:
+    use_goal: false
+    ball_hsv: [6, 150, 55, 22, 255, 255]
+    goal_hsv: [25, 120, 60, 36, 255, 255]
+    ball_radius: 0.020
+    goal_width: 0.63          # between the post centres [m]

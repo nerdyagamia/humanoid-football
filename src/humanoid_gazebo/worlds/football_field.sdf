@@ -1,0 +1,158 @@
+<?xml version="1.0"?>
+<!--
+  Football field for the humanoid kicker (Gazebo Harmonic).
+  Field 3.0 x 2.0 m, centre at the origin, +x toward the yellow goal we attack.
+  Sizes are placeholders until all groups agree the real field (project section 6).
+  Generated values: goal 0.6 m wide x 0.3 m high, ball radius 0.020 m (2.7 g, a ping-pong ball).
+-->
+<sdf version="1.8">
+  <world name="football_field">
+
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <!-- Harmonic's default contact solver (ode) makes the feet jitter: the same walk may
+           swerve 40 degrees or fall. With bullet it repeats to within a few degrees. -->
+      <dart><collision_detector>bullet</collision_detector></dart>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.7 0.8 0.9 1</background>
+      <shadows>false</shadows>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.3 0.2 -1</direction>
+    </light>
+
+    <model name="ground">
+      <static>true</static>
+      <link name="link">
+        <collision name="col">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <surface>
+            <contact><collide_bitmask>0x01</collide_bitmask></contact>
+            <friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction>
+          </surface>
+        </collision>
+        <!-- With bullet the ball rolls away by itself on a plane, so it lies on this solid
+             floor, 0.1 mm lower. The robot walks on the plane, where it is steadiest. -->
+        <collision name="ball_floor"><pose>0 0 -0.0501 0 0 0</pose>
+          <geometry><box><size>20 20 0.1</size></box></geometry>
+          <surface>
+            <contact><collide_bitmask>0x02</collide_bitmask></contact>
+            <friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.5 0.5 0.5 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="field">
+      <static>true</static>
+      <link name="link">
+        <visual name="grass"><pose>0 0 0.0005 0 0 0</pose>
+          <geometry><box><size>3.4 2.4 0.001</size></box></geometry>
+          <material><ambient>0.15 0.55 0.2 1</ambient><diffuse>0.15 0.55 0.2 1</diffuse></material>
+        </visual>
+        <visual name="line_top_vis"><pose>0 1.0 0.001 0 0 0</pose><geometry><box><size>3.0 0.02 0.002</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual>
+        <visual name="line_bottom_vis"><pose>0 -1.0 0.001 0 0 0</pose><geometry><box><size>3.0 0.02 0.002</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual>
+        <visual name="line_left_vis"><pose>-1.5 0 0.001 0 0 0</pose><geometry><box><size>0.02 2.0 0.002</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual>
+        <visual name="line_right_vis"><pose>1.5 0 0.001 0 0 0</pose><geometry><box><size>0.02 2.0 0.002</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual>
+        <visual name="line_center_vis"><pose>0 0 0.001 0 0 0</pose><geometry><box><size>0.02 2.0 0.002</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="goal_attack">
+      <static>true</static>
+      <link name="link">
+        <visual name="post_l_vis"><pose>1.5 0.315 0.15 0 0 0</pose><geometry><box><size>0.03 0.03 0.3</size></box></geometry>
+          <material><ambient>1 0.85 0 1</ambient><diffuse>1 0.85 0 1</diffuse></material></visual>
+        <collision name="post_l_col"><pose>1.5 0.315 0.15 0 0 0</pose><geometry><box><size>0.03 0.03 0.3</size></box></geometry></collision>
+        <visual name="post_r_vis"><pose>1.5 -0.315 0.15 0 0 0</pose><geometry><box><size>0.03 0.03 0.3</size></box></geometry>
+          <material><ambient>1 0.85 0 1</ambient><diffuse>1 0.85 0 1</diffuse></material></visual>
+        <collision name="post_r_col"><pose>1.5 -0.315 0.15 0 0 0</pose><geometry><box><size>0.03 0.03 0.3</size></box></geometry></collision>
+        <visual name="bar_vis"><pose>1.5 0 0.315 0 0 0</pose><geometry><box><size>0.03 0.6599999999999999 0.03</size></box></geometry>
+          <material><ambient>1 0.85 0 1</ambient><diffuse>1 0.85 0 1</diffuse></material></visual>
+        <collision name="bar_col"><pose>1.5 0 0.315 0 0 0</pose><geometry><box><size>0.03 0.6599999999999999 0.03</size></box></geometry></collision>
+        <visual name="net_back_vis"><pose>1.65 0 0.15 0 0 0</pose><geometry><box><size>0.01 0.6 0.3</size></box></geometry>
+          <material><ambient>0.9 0.9 0.9 0.4</ambient><diffuse>0.9 0.9 0.9 0.4</diffuse></material></visual>
+        <collision name="net_back_col"><pose>1.65 0 0.15 0 0 0</pose><geometry><box><size>0.01 0.6 0.3</size></box></geometry></collision>
+        <visual name="net_l_vis"><pose>1.575 0.3 0.15 0 0 0</pose><geometry><box><size>0.15 0.01 0.3</size></box></geometry>
+          <material><ambient>0.9 0.9 0.9 0.4</ambient><diffuse>0.9 0.9 0.9 0.4</diffuse></material></visual>
+        <collision name="net_l_col"><pose>1.575 0.3 0.15 0 0 0</pose><geometry><box><size>0.15 0.01 0.3</size></box></geometry></collision>
+        <visual name="net_r_vis"><pose>1.575 -0.3 0.15 0 0 0</pose><geometry><box><size>0.15 0.01 0.3</size></box></geometry>
+          <material><ambient>0.9 0.9 0.9 0.4</ambient><diffuse>0.9 0.9 0.9 0.4</diffuse></material></visual>
+        <collision name="net_r_col"><pose>1.575 -0.3 0.15 0 0 0</pose><geometry><box><size>0.15 0.01 0.3</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <model name="goal_defend">
+      <static>true</static>
+      <link name="link">
+        <visual name="post_l_vis"><pose>-1.5 0.315 0.15 0 0 0</pose><geometry><box><size>0.03 0.03 0.3</size></box></geometry>
+          <material><ambient>1 0.85 0 1</ambient><diffuse>1 0.85 0 1</diffuse></material></visual>
+        <collision name="post_l_col"><pose>-1.5 0.315 0.15 0 0 0</pose><geometry><box><size>0.03 0.03 0.3</size></box></geometry></collision>
+        <visual name="post_r_vis"><pose>-1.5 -0.315 0.15 0 0 0</pose><geometry><box><size>0.03 0.03 0.3</size></box></geometry>
+          <material><ambient>1 0.85 0 1</ambient><diffuse>1 0.85 0 1</diffuse></material></visual>
+        <collision name="post_r_col"><pose>-1.5 -0.315 0.15 0 0 0</pose><geometry><box><size>0.03 0.03 0.3</size></box></geometry></collision>
+        <visual name="bar_vis"><pose>-1.5 0 0.315 0 0 0</pose><geometry><box><size>0.03 0.6599999999999999 0.03</size></box></geometry>
+          <material><ambient>1 0.85 0 1</ambient><diffuse>1 0.85 0 1</diffuse></material></visual>
+        <collision name="bar_col"><pose>-1.5 0 0.315 0 0 0</pose><geometry><box><size>0.03 0.6599999999999999 0.03</size></box></geometry></collision>
+        <visual name="net_back_vis"><pose>-1.65 0 0.15 0 0 0</pose><geometry><box><size>0.01 0.6 0.3</size></box></geometry>
+          <material><ambient>0.9 0.9 0.9 0.4</ambient><diffuse>0.9 0.9 0.9 0.4</diffuse></material></visual>
+        <collision name="net_back_col"><pose>-1.65 0 0.15 0 0 0</pose><geometry><box><size>0.01 0.6 0.3</size></box></geometry></collision>
+        <visual name="net_l_vis"><pose>-1.575 0.3 0.15 0 0 0</pose><geometry><box><size>0.15 0.01 0.3</size></box></geometry>
+          <material><ambient>0.9 0.9 0.9 0.4</ambient><diffuse>0.9 0.9 0.9 0.4</diffuse></material></visual>
+        <collision name="net_l_col"><pose>-1.575 0.3 0.15 0 0 0</pose><geometry><box><size>0.15 0.01 0.3</size></box></geometry></collision>
+        <visual name="net_r_vis"><pose>-1.575 -0.3 0.15 0 0 0</pose><geometry><box><size>0.15 0.01 0.3</size></box></geometry>
+          <material><ambient>0.9 0.9 0.9 0.4</ambient><diffuse>0.9 0.9 0.9 0.4</diffuse></material></visual>
+        <collision name="net_r_col"><pose>-1.575 -0.3 0.15 0 0 0</pose><geometry><box><size>0.15 0.01 0.3</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <model name="ball">
+      <pose>-0.195 -0.038 0.0205 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.0027</mass>
+          <inertia><ixx>7.2e-07</ixx><iyy>7.2e-07</iyy><izz>7.2e-07</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.020</radius></sphere></geometry>
+          <surface>
+            <contact><collide_bitmask>0x02</collide_bitmask></contact>
+            <friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction>
+            <bounce><restitution_coefficient>0.5</restitution_coefficient><threshold>0.05</threshold></bounce>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.020</radius></sphere></geometry>
+          <material><ambient>1 0.4 0 1</ambient><diffuse>1 0.4 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

@@ -1,0 +1,16 @@
+# One robot motion. The robot starts and ends standing with its feet together.
+string STAND = stand
+string WALK  = walk
+string TURN  = turn
+string KICK  = kick
+
+string motion
+float64 distance                        # walk: metres, + forward
+float64 angle                           # turn: radians, + left
+string foot                             # kick: "left", "right", or "" to choose from the ball; walk: "v5" for the TREKA V5 sketch, "mirrored 8" for left and right swapped, leaning 8 deg to the right
+geometry_msgs/PointStamped target       # kick: ball centre
+---
+bool success
+string message
+---
+float32 progress                        # 0..1

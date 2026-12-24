@@ -1,0 +1,10 @@
+# Written by: ros2 run humanoid_hardware calibrate
+# center_us: pulse at the URDF zero pose. direction: 1 or -1. min_us, max_us: never beyond.
+# No shoulders here: they are not fitted.
+servos:
+  left_hip:       {channel: 4, center_us: 1388, direction: -1, us_per_deg: 11.1, min_us: 1055, max_us: 1722, calibrated: true}
+  left_knee:      {channel: 2, center_us: 1588, direction: 1, us_per_deg: 11.1, min_us: 1222, max_us: 1944, calibrated: true}
+  left_ankle:     {channel: 0, center_us: 1444, direction: -1, us_per_deg: 11.1, min_us: 1111, max_us: 1777, calibrated: true}
+  right_hip:      {channel: 5, center_us: 1400, direction: 1, us_per_deg: 11.1, min_us: 1055, max_us: 1722, calibrated: true}
+  right_knee:     {channel: 3, center_us: 1455, direction: -1, us_per_deg: 11.1, min_us: 1111, max_us: 1833, calibrated: true}
+  right_ankle:    {channel: 1, center_us: 1366, direction: 1, us_per_deg: 11.1, min_us: 1111, max_us: 1777, calibrated: true}

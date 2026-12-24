@@ -1,0 +1,15 @@
+# Real camera. The ball is found by the trained model (models/ballgoal_yolo11n.onnx), not by colour.
+# Camera place, lens and ball size are in humanoid_hardware/config/robot.yaml.
+camera_stream:
+  ros__parameters:
+    source: "auto"            # ESP32-CAM on USB, else on Wi-Fi
+    fov_deg: 65.0                             # 65: standard lens; put the wide lens's angle here
+    rotate: 0
+
+perception:
+  ros__parameters:
+    use_goal: false
+    ball_hsv: [6, 150, 55, 22, 255, 255]      # only without the model
+    goal_hsv: [20, 100, 60, 36, 255, 255]
+    ball_radius: 0.020
+    goal_width: 0.63          # between the post centres [m]

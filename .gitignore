@@ -1,0 +1,14 @@
+build/
+install/
+log/
+__pycache__/
+*.pyc
+.vscode/
+match_log.txt
+robot_log.txt
+camera_view.jpg
+wifi_secrets.h
+!**/test/arduino_stub/wifi_secrets.h
+vendor/
+walk_tests/
+.pytest_cache/

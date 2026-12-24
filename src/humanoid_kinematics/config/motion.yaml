@@ -1,0 +1,33 @@
+# Motion tuning. Angles in degrees, lengths in metres, times in seconds.
+# After a change: ros2 run humanoid_kinematics check_motions --config <this file>
+motion_server:
+  ros__parameters:
+    fixed_base: false          # true while the torso is held by a stand
+    push_lean: 7.5             # body lean reached by pushing with the other foot
+    lean: 12.0                 # body lean while standing on one foot
+    shift_time: 1.0            # push-off, and the same in reverse at landing
+    lift_time: 0.4             # push_lean -> lean, foot leaves the floor
+    swing_time: 0.7            # lifted foot travels
+    stride: 22.0               # largest half-stride hip angle; 24 and more can fall forward
+    swing_lift: 14.0           # extra knee bend while the foot travels
+    turn: 18.0                 # largest hip angle of one turning shuffle
+    turn_gain: 0.44            # body degrees turned per hip degree. Gazebo: 0.44; measure on the real floor
+    turn_time: 0.8             # slide time
+    kick_speed: 0.30           # foot speed when it meets the ball [m/s]
+    kick_backswing: 12.0       # hip angle taken back before the kick (free robot only)
+    kick_end: 28.0             # hip angle at the end of the kick; the robot's servos allow 29
+    kick_return_time: 0.8
+    joint_speed_limit: 4.5     # [rad/s], MG995 no-load is 6.54 at 6 V
+    ball_radius: 0.020         # ping-pong ball [m]
+    arm: 0.0                   # arm swing; 0 keeps the shoulder servos still
+
+kinematics_node:
+  ros__parameters:
+    ball_radius: 0.020
+
+fall_detector:
+  ros__parameters:
+    fall_deg: 40.0             # walking leans about 15 deg on purpose
+    up_deg: 20.0
+    hold: 0.2
+    up_hold: 1.5

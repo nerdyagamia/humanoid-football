@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Gazebo Harmonic tags. robot_state_publisher and RViz ignore all of this. -->
+  <!-- camera:=false leaves the camera out: Gazebo runs much faster in a VM without it. -->
+  <xacro:arg name="camera" default="true"/>
+
+  <xacro:macro name="humanoid_gazebo" params="hardware controllers_file">
+
+    <!-- High-friction foot soles -->
+    <gazebo reference="left_foot_link">
+      <mu1>1.2</mu1>
+      <mu2>1.2</mu2>
+      <kp>100000.0</kp>
+      <kd>50.0</kd>
+    </gazebo>
+    <gazebo reference="right_foot_link">
+      <mu1>1.2</mu1>
+      <mu2>1.2</mu2>
+      <kp>100000.0</kp>
+      <kd>50.0</kd>
+    </gazebo>
+
+    <!-- Head camera (needs the Sensors system in the world).
+         Gazebo topics: /camera/image_raw and /camera/camera_info.
+         320x240 @ 15 Hz = ESP32-CAM QVGA and light enough for the VirtualBox VM.
+         The sensor looks along +X of camera_link (35 deg down); ROS messages carry
+         the optical frame (z forward, x right, y down) as REP-103 requires. -->
+    <xacro:if value="$(arg camera)">
+    <gazebo reference="camera_link">
+      <sensor name="head_camera" type="camera">
+        <always_on>true</always_on>
+        <update_rate>15.0</update_rate>
+        <topic>/camera/image_raw</topic>
+        <gz_frame_id>camera_optical_frame</gz_frame_id>
+        <camera>
+          <horizontal_fov>1.7453</horizontal_fov>
+          <image>
+            <width>320</width>
+            <height>240</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>8.0</far>
+          </clip>
+        </camera>
+      </sensor>
+    </gazebo>
+    </xacro:if>
+
+    <!-- Torso IMU (needs the Imu system in the world). Bridged to ROS as /imu/data. -->
+    <gazebo reference="imu_link">
+      <sensor name="torso_imu" type="imu">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <topic>/imu/data</topic>
+        <gz_frame_id>imu_link</gz_frame_id>
+        <imu>
+          <angular_velocity>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.005</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.005</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.005</stddev></noise></z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.02</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.02</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.02</stddev></noise></z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+    </gazebo>
+
+    <!-- ros2_control inside Gazebo -->
+    <xacro:if value="${hardware == 'gazebo'}">
+      <gazebo>
+        <plugin filename="libgz_ros2_control-system.so"
+                name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+          <parameters>${controllers_file}</parameters>
+        </plugin>
+      </gazebo>
+    </xacro:if>
+
+  </xacro:macro>
+</robot>

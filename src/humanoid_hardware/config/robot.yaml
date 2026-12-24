@@ -1,0 +1,19 @@
+# The real robot, in one place. Measure these on the robot; restart after a change.
+
+servo_port: auto            # auto: finds the servo ESP32 on USB, then on Wi-Fi.
+                            # or /dev/ttyUSB0, or udp:<address>:4210
+camera: auto                # auto: the camera's USB cable, else Wi-Fi.
+                            # or http://robotcam.local:81/stream
+
+# Where the camera sits. The distance to the ball comes from these three numbers.
+camera_x: 0.028             # lens ahead of the hips' middle [m]
+camera_z: 0.320             # lens above the floor, robot standing [m]
+camera_tilt_deg: 50.3       # how far it looks down: 0 level, 90 straight at the floor.
+                            # Do not measure it: put the ball 20 cm in front of the toes, press t in the window.
+
+# The camera is mounted upright on the face. 0 upright, 180 upside down, 90 or 270 on its side.
+camera_rotate: 0
+camera_fov_deg: 54.0        # lens angle across the picture (the standard lens's 65 is its diagonal);
+                            # fits a 4 cm ball measured on 2026-12-24
+
+ball_radius: 0.020          # half the ball's width [m]: ping-pong ball, 4 cm
